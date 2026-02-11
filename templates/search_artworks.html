@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>نتایج جستجو</h2>
+
+<div class="gallery">
+{% for r in results %}
+    <div class="art-card">
+        <h3>{{ r[1] }}</h3>
+        <p>قیمت: {{ r[2] }}</p>
+        <p class="status">{{ r[3] }}</p>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

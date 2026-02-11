@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}افزودن پرسنل{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">➕ افزودن پرسنل جدید</h2>
+
+<form method="post" class="row g-3">
+
+    <div class="col-md-6">
+        <label class="form-label">کد پرسنل</label>
+        <input name="staff_ID" class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">نام</label>
+        <input name="name" class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">نام خانوادگی</label>
+        <input name="lastname" class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">شماره تماس</label>
+        <input name="phone" class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">سمت</label>
+        <input name="position" class="form-control">
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">تاریخ استخدام</label>
+        <input type="date" name="hire_date" class="form-control">
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">تاریخ تولد</label>
+        <input type="date" name="birth_date" class="form-control">
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">کد ملی</label>
+        <input name="national_ID" class="form-control">
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-success">ثبت پرسنل</button>
+        <a href="{{ url_for('staff') }}" class="btn btn-secondary">بازگشت</a>
+    </div>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,13 @@
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.art-card {
+    transition: transform 0.3s ease;
+}
+
+.art-card:hover {
+    transform: translateY(-6px);
+}

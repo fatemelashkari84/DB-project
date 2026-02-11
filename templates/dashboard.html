@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+{% endblock %}
+
+
+{% block title %}داشبورد{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <h1 class="page-title">داشبورد گالری نقاشی</h1>
+    <p class="page-subtitle">نمای کلی وضعیت گالری</p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>🎨 کل آثار</h3>
+            <p class="stat-number">{{ total_artworks }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🟢 آثار موجود</h3>
+            <p class="stat-number">{{ available_artworks }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🔴 آثار فروخته‌شده</h3>
+            <p class="stat-number">{{ sold_artworks }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>👩‍🎨 آرتیست‌ها</h3>
+            <p class="stat-number">{{ total_artists }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🧑‍🤝‍🧑 مشتریان</h3>
+            <p class="stat-number">{{ total_customers }}</p>
+        </div>
+        
+        <div class="stat-card">
+            <h3>👥 پرسنل</h3>
+            <p class="stat-number">{{ total_staff }}</p>
+        </div>
+        
+
+    </div>
+
+    <div class="quick-actions">
+        <a href="/artworks" class="action-btn">مشاهده آثار</a>
+        <a href="/add_artworks" class="action-btn">افزودن اثر جدید</a>
+        <a href="/artists" class="action-btn">مدیریت آرتیست‌ها</a>
+        <a href="/customers" class="action-btn">مشاهده مشتریان</a>
+    </div>
+
+</div>
+{% endblock %}

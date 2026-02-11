@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}پرسنل{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">👥 لیست پرسنل</h2>
+
+<a href="{{ url_for('add_staff') }}" class="btn btn-primary mb-3">
+    ➕ افزودن پرسنل
+</a>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>کد پرسنل</th>
+            <th>نام</th>
+            <th>نام خانوادگی</th>
+            <th>شماره تماس</th>
+            <th>سمت</th>
+            <th>تاریخ استخدام</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in staff %}
+        <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+            <td>{{ s[4] }}</td>
+            <td>{{ s[5] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

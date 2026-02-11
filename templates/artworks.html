@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}آثار هنری{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🖼️ آثار هنری</h2>
+        <a href="{{ url_for('add_artwork') }}" class="btn btn-primary">
+            ➕ افزودن اثر
+        </a>
+    </div>
+
+    <table class="table table-striped table-bordered text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>کد اثر</th>
+                <th>نام اثر</th>
+                <th>هنرمند</th>
+                <th>قیمت</th>
+                <th>سطح</th>
+                <th>وضعیت</th>
+                <th>تاریخ فروش</th>   <!-- ⭐ ستون جدید -->
+                <th>عملیات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for a in artworks %}
+            <tr>
+                <td>{{ a[0] }}</td>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[5] }} {{ a[6] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>{{ a[4] }}</td>
+
+                <td>
+                    {% if a[3] == 'Available' %}
+                        <span class="badge bg-success">موجود</span>
+                    {% else %}
+                        <span class="badge bg-secondary">فروخته شده</span>
+                    {% endif %}
+                </td>
+
+                <!-- ⭐ تاریخ فروش -->
+                <td>
+                    {% if a[3] == 'Sold' and a[6] %}
+                        {{ a[8] }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if a[3] == 'Available' %}
+                        <a href="{{ url_for('sell_artwork', artwork_id=a[0]) }}"
+                           class="btn btn-sm btn-warning">
+                            💰 فروش
+                        </a>
+                    {% else %}
+                        <span class="text-muted">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}

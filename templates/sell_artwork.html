@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}فروش اثر هنری{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">💰 فروش اثر هنری</h2>
+
+    <!-- اطلاعات اثر -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">🖼️ اطلاعات اثر</h5>
+            <p><strong>نام اثر:</strong> {{ artwork[1] }}</p>
+            <p><strong>کد اثر:</strong> {{ artwork[0] }}</p>
+            <p>
+                <strong>وضعیت فعلی:</strong>
+                <span class="badge bg-warning text-dark">موجود</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- فرم فروش -->
+    <form method="post" class="row g-3">
+
+        <div class="col-md-6">
+            <label class="form-label">👤 انتخاب مشتری</label>
+            <select name="client_ID" class="form-select" required>
+                <option value="">-- انتخاب کنید --</option>
+                {% for c in clients %}
+                    <option value="{{ c[0] }}">
+                        {{ c[1] }} {{ c[2] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-12 mt-3">
+            <button class="btn btn-success">✔ ثبت فروش</button>
+            <a href="{{ url_for('artworks') }}" class="btn btn-secondary">
+                ↩ بازگشت
+            </a>
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

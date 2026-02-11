@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}افزودن هنرمند{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">➕ افزودن هنرمند</h2>
+
+    <form method="post" class="row g-3">
+
+        <div class="col-md-6">
+            <label class="form-label">نام</label>
+            <input name="name" class="form-control" required>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">نام خانوادگی</label>
+            <input name="lastname" class="form-control" required>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">نام هنری</label>
+            <input name="artistic_name" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">کد هنرمند</label>
+            <input name="artistID" class="form-control" required>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">ایمیل</label>
+            <input name="email" type="email" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">شماره تماس</label>
+            <input name="phone" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">دوره زندگی</label>
+            <input name="life_span" class="form-control">
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">رزومه هنرمند</label>
+            <textarea name="artistCV" class="form-control"></textarea>
+        </div>
+
+        <div class="col-12">
+            <button class="btn btn-success">ثبت هنرمند</button>
+            <a href="{{ url_for('artists') }}" class="btn btn-secondary">بازگشت</a>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

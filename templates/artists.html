@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}هنرمندان{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🎨 لیست هنرمندان</h2>
+        <a href="{{ url_for('add_artist') }}" class="btn btn-success">
+            ➕ افزودن هنرمند
+        </a>
+    </div>
+
+    {% if artists %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>کد هنرمند</th>
+                    <th>نام</th>
+                    <th>نام خانوادگی</th>
+                    <th>نام هنری</th>
+                    <th>ایمیل</th>
+                    <th>شماره تماس</th>
+                    <th>دوره زندگی</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in artists %}
+                <tr>
+                    <td>{{ a[5] }}</td>   {# artistID #}
+                    <td>{{ a[0] }}</td>   {# name #}
+                    <td>{{ a[1] }}</td>   {# lastname #}
+                    <td>{{ a[7] }}</td>   {# artistic_name #}
+                    <td>{{ a[2] }}</td>   {# email #}
+                    <td>{{ a[4] }}</td>   {# phone #}
+                    <td>{{ a[6] }}</td>   {# life_span #}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="alert alert-warning text-center">
+            هنوز هنرمندی ثبت نشده است.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

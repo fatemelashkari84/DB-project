@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}گالری نقاشی{% endblock %}</title>
+
+    <!-- فونت فارسی -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f6f4f1;
+            color: #2f2f2f;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            background-color: #2e3a32;
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: #f2e9dc;
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 24px;
+        }
+
+        .navbar ul li a {
+            text-decoration: none;
+            color: #e6dccb;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            color: #ffffff;
+        }
+
+        /* ===== Container ===== */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ===== Flash Messages ===== */
+        .flash {
+            background-color: #e8f1ec;
+            border-right: 5px solid #4b7b61;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            margin-top: 60px;
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">🎨 گالری نقاشی</div>
+        <ul>
+            <li><a href="/dashboard">داشبورد</a></li>
+            <li><a href="/artworks">آثار هنری</a></li>
+            <li><a href="/artists">آرتیست‌ها</a></li>
+            <li><a href="/customers">مشتریان</a></li>
+            <li><a href="/staff">پرسنل</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for m in messages %}
+                    <div class="flash">{{ m }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        سیستم مدیریت گالری نقاشی – پروژه پایگاه داده
+    </footer>
+
+</body>
+</html>

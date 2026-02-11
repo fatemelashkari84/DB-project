@@ -1,0 +1,92 @@
+/* فقط مخصوص صفحات احراز هویت */
+.auth-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 20% 20%, #f8a5c233, transparent 40%),
+    radial-gradient(circle at 80% 80%, #fbc2eb33, transparent 40%),
+    #0f1117;
+    color: white;
+}
+
+/* کانتینر اصلی */
+.auth-page .page {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 40px;
+}
+
+/* عنوان */
+.auth-page h1 {
+    font-size: 72px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #f8a5c2, #872f64);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* توضیح */
+.auth-page p {
+    font-size: 20px;
+    opacity: 0.8;
+    margin-bottom: 40px;
+}
+
+/* فرم */
+.auth-page .form {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+}
+
+/* اینپوت‌ها */
+.auth-page input {
+    width: 95%;
+    padding: 15px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+/* دکمه */
+.auth-page button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #f8a5c2, #872f64);
+
+    color: white;
+    transition: 0.3s ease;
+}
+
+.auth-page button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 95, 109, 0.4);
+}
+
+/* لینک پایین فرم */
+.auth-page .link {
+    margin-top: 20px;
+}
+
+.auth-page .link a {
+    color: #ff8fb1;
+    text-decoration: none;
+}
+
+.auth-page .link a:hover {
+    text-decoration: underline;
+}

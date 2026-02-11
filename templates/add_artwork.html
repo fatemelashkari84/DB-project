@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}افزودن اثر هنری{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">➕ افزودن اثر هنری</h2>
+
+    <form method="post" class="row g-3">
+
+        <div class="col-md-6">
+            <label class="form-label">کد اثر</label>
+            <input name="artwork_ID" class="form-control" required>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">عنوان اثر</label>
+            <input name="title" class="form-control" required>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">هنرمند</label>
+            <select name="artistID" class="form-select" required>
+                <option value="">انتخاب هنرمند</option>
+                {% for artist in artists %}
+                <option value="{{ artist[0] }}">
+                    {{ artist[1] }} {{ artist[2] }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">سبک هنری</label>
+            <input name="art_style" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">سطح اثر</label>
+            <input name="level" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">قیمت</label>
+            <input name="price" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">اندازه</label>
+            <input name="size" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">محل خلق اثر</label>
+            <input name="place_of_creation" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">تاریخ خلق</label>
+            <input type="date" name="creation_date" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">وضعیت</label>
+            <select name="status" class="form-select">
+                <option value="Available">موجود</option>
+                <option value="Sold">فروخته شده</option>
+            </select>
+        </div>
+
+        <div class="col-12">
+            <button class="btn btn-success">ثبت اثر</button>
+            <a href="{{ url_for('artworks') }}" class="btn btn-secondary">بازگشت</a>
+        </div>
+
+    </form>
+</div>
+{% endblock %}
